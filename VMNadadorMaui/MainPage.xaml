@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VMNadadorMaui.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+
+            <Label Text="Digite sua Idade" Style="{StaticResource SubHeadline}"/>
+            <Entry x:Name="EIdade" />
+            <Button x:Name="BtnClassificar" Text="Classificar" 
+                Clicked="OnClassificarClicked"
+                HorizontalOptions="Fill" />
+
+            <Button x:Name="MaiorIdade" Text="Apresenta Maior Idade" 
+                    Clicked="OnMaiorIdadeClicked"
+                    HorizontalOptions="Fill" />
+
+            <Button x:Name="ListarIdades" Text="Apresenta Idades" 
+                    Clicked="OnListarClicked"
+                    HorizontalOptions="Fill" />
+
+
+            <CollectionView ItemsSource="{Binding Nadadores}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <StackLayout Padding="10">
+                            <Label Text="{Binding Idade}" FontSize="20" />
+                        </StackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+
+            <Picker x:Name="PickerNAD"
+                ItemDisplayBinding="{Binding Idade}">
+            </Picker>
+
+
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>
