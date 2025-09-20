@@ -31,18 +31,22 @@ namespace VMNadadorMaui
         private void OnMaiorIdadeClicked(object? sender, EventArgs e)
         {
             VMNadador obj = new VMNadador();
-            var maior = obj.VMRetornaMaiorIdade();
+            var picker = PickerNAD.GetItemsAsArray();
+            var maior = obj.VMRetornaMaiorIdade(picker);
+
+
+            //var maior = obj.VMRetornaMaiorIdade();
             /*lblresultado.Text = maior.ToString();*/
-            DisplayAlert("O Nadaddor é", Convert.ToString(maior), "OK");
+            DisplayAlert("O Nadador é ", Convert.ToString(maior), "OK");
         }
 
-        private void OnListarClicked(object? sender, EventArgs e)
+        private void OnAddListaClicked(object? sender, EventArgs e)
         {
             VMNadador obj = new VMNadador();
             obj.Nadadores.Clear();
             obj.Nadadores.Add(new Nadador { Idade = Convert.ToInt16(EIdade.Text) });
 
-            var picker  = PickerNAD.GetItemsAsArray();
+            var picker = PickerNAD.GetItemsAsArray();
 
             foreach (var item in picker)
             {

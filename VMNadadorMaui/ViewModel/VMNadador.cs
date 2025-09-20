@@ -13,11 +13,17 @@ namespace VMNadadorMaui.ViewModel
 
             Nadadores = new ObservableCollection<Nadador>
             {
-                new Nadador { Idade = 10 },
+                /*new Nadador { Idade = 10 },
                 new Nadador { Idade = 9 },
-                new Nadador { Idade = 14}
+                new Nadador { Idade = 14}*/
             };
 
+        }
+
+        public void VMAddNadador(int idade)
+        {
+            Nadador obj = new Nadador(idade);
+            Nadadores.Add(obj);
         }
 
         public String VMClassificaNadador(int idade)
@@ -26,17 +32,21 @@ namespace VMNadadorMaui.ViewModel
             return obj.ClassificaNadador(idade);
         }
 
-        public int VMRetornaMaiorIdade()
+        public int VMRetornaMaiorIdade(Array idades)
         {
-            Nadador obj = new Nadador();
-            int maior = Nadadores[0].Idade;
-            foreach (var item in Nadadores)
-            {
-                if (item.Idade > maior)
-                    maior = item.Idade;
-            }
-            return maior;
 
+
+            int maior = 0;
+            foreach (var i in idades)
+            {
+                int item = Convert.ToInt16(i); // Convert item to int
+                if (item > maior) // Ensure item is cast to int before comparison
+                {
+                    maior = item;
+                }
+            }
+
+            return maior;
         }
 
 

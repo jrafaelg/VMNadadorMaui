@@ -18,8 +18,8 @@
                     Clicked="OnMaiorIdadeClicked"
                     HorizontalOptions="Fill" />
 
-            <Button x:Name="ListarIdades" Text="Apresenta Idades" 
-                    Clicked="OnListarClicked"
+            <Button x:Name="ListarIdades" Text="Adicionar a Lista" 
+                    Clicked="OnAddListaClicked"
                     HorizontalOptions="Fill" />
 
 
