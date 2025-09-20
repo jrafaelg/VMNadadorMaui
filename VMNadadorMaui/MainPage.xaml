@@ -35,7 +35,9 @@
 
 
             <Picker x:Name="PickerNAD"
-                ItemDisplayBinding="{Binding Idade}">
+                    
+                    SelectedIndexChanged="OnPickerSelectedIndexChanged"
+                    ItemDisplayBinding="{Binding Idade}">
             </Picker>
 
 
